@@ -1,0 +1,392 @@
+<html>
+  <head>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0A6640;--green-mid:#138050;--green-light:#DCFCE7;--green-xlight:#F0FDF4;
+  --gold:#F0B429;--gold-light:#FEF9C3;
+  --ink:#111827;--ink-mid:#374151;--ink-muted:#6B7280;
+  --white:#FFFFFF;--off:#F9FAFB;--border:#E5E7EB;
+  --r:10px;--r-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.w{font-family:'Inter',sans-serif;color:#111827;background:#FFFFFF;line-height:1.6;overflow-x:hidden}
+.syne{font-family:'Syne',sans-serif}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid #E5E7EB;position:sticky;top:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);z-index:100}
+.logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#111827;display:flex;align-items:center;gap:8px}
+.logo-dot{width:10px;height:10px;background:#0A6640;border-radius:50%;display:inline-block}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:#6B7280;text-decoration:none;font-weight:500}
+.nav-cta{background:#0A6640;color:#fff;font-size:14px;font-weight:600;padding:9px 20px;border-radius:6px;border:none;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+
+.hero{padding:72px 40px 64px;display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;min-height:520px;background:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#DCFCE7;color:#0A6640;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:28px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(40px,5.5vw,62px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;color:#111827;margin-bottom:24px}
+.hero h1 .hl{background:#0A6640;color:#fff;padding:2px 14px;border-radius:8px;display:inline-block;transform:rotate(-0.8deg);line-height:1.2}
+.hero-sub{font-size:17px;color:#374151;line-height:1.75;max-width:480px;margin-bottom:36px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:#0A6640;color:#fff;padding:15px 28px;border-radius:6px;border:none;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.btn-secondary{background:transparent;color:#111827;padding:14px 24px;border-radius:6px;border:1.5px solid #E5E7EB;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.hero-trust{margin-top:40px;display:flex;align-items:center;gap:20px;padding-top:32px;border-top:1px solid #E5E7EB}
+.stars-row{color:#F0B429;font-size:16px}
+.trust-text{font-size:13px;color:#6B7280}
+.trust-text strong{color:#111827}
+
+.hero-right{background:#111827;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:0}
+.stat-row{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.stat-row:last-child{border-bottom:none;padding-bottom:0}
+.stat-row:first-child{padding-top:0}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;line-height:1}
+.stat-num span{color:#F0B429}
+.stat-label{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px}
+.stat-badge{display:inline-flex;align-items:center;gap:5px;background:#0A6640;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:8px;letter-spacing:.5px}
+
+.hiw{padding:80px 40px;background:#F9FAFB}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0A6640;margin-bottom:10px}
+.section-head{margin-bottom:48px}
+.section-head h2{font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;color:#111827;line-height:1.15}
+.section-head p{font-size:16px;color:#6B7280;margin-top:12px;max-width:540px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:calc(16.66% + 16px);right:calc(16.66% + 16px);height:1px;background:#E5E7EB;z-index:0}
+.step{padding:0 24px 0 0;position:relative;z-index:1}
+.step-num{width:56px;height:56px;border-radius:50%;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#111827;margin-bottom:20px}
+.step.active .step-num{background:#0A6640;color:#fff;border-color:#0A6640}
+.step h3{font-size:16px;font-weight:600;color:#111827;margin-bottom:6px}
+.step p{font-size:14px;color:#6B7280;line-height:1.65}
+
+.problems{padding:80px 40px;background:#fff}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prob{background:#F9FAFB;border-radius:10px;padding:28px;border:1px solid #E5E7EB;display:flex;gap:20px;align-items:flex-start}
+.prob:hover{border-color:#0A6640}
+.prob-icon{width:44px;height:44px;background:#DCFCE7;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prob-icon i{font-size:22px;color:#0A6640}
+.prob-body h3{font-size:15px;font-weight:600;margin-bottom:5px;color:#111827}
+.prob-body p{font-size:13px;color:#6B7280;line-height:1.6}
+.prob-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#0A6640;margin-top:8px;text-decoration:none}
+
+.services{padding:80px 40px;background:#111827}
+.services .section-eyebrow{color:#F0B429}
+.services .section-head h2{color:#fff}
+.services .section-head p{color:rgba(255,255,255,.5)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin-top:48px}
+.svc{background:#111827;padding:28px 24px}
+.svc:hover{background:#1a2332}
+.svc i{font-size:24px;color:#F0B429;margin-bottom:14px;display:block}
+.svc h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:6px}
+.svc p{font-size:12px;color:rgba(255,255,255,.4);line-height:1.6}
+
+.seniors{padding:80px 40px;background:#0A6640}
+.seniors .section-eyebrow{color:#FEF9C3}
+.seniors-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.seniors-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.pill{background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:500;padding:8px 16px;border-radius:30px;display:flex;align-items:center;gap:7px}
+.pill i{font-size:15px;opacity:.8}
+.seniors-right{background:rgba(255,255,255,.1);border-radius:16px;padding:36px}
+.seniors-right h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:12px;line-height:1.2}
+.seniors-right p{color:rgba(255,255,255,.75);font-size:15px;line-height:1.75;margin-bottom:28px}
+.btn-white{background:#fff;color:#0A6640;border:none;padding:14px 24px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;width:fit-content}
+
+.areas{padding:80px 40px;background:#F9FAFB}
+.areas-layout{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+.areas-layout h2{font-family:'Syne',sans-serif;font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-1px;line-height:1.2;color:#111827;margin-bottom:16px}
+.areas-layout p{font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:28px}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.area-col h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0A6640;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #E5E7EB}
+.area-col ul{list-style:none;padding:0}
+.area-col li{font-size:14px;color:#374151;padding:4px 0;display:flex;align-items:center;gap:6px}
+.area-dot{width:4px;height:4px;background:#F0B429;border-radius:50%;flex-shrink:0}
+
+/* TRUST — all colors locked to explicit values, no CSS vars that flip in dark mode */
+.trust{padding:80px 40px;background:#ffffff}
+.trust-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.trust .section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0A6640;margin-bottom:10px}
+.trust h2{font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.15;color:#111827;margin-bottom:16px}
+.trust-body{font-size:16px;color:#374151;line-height:1.75;margin-bottom:32px}
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#111827}
+.chk-dot{width:20px;height:20px;background:#DCFCE7;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chk-dot i{font-size:12px;color:#0A6640}
+.review-stack{display:flex;flex-direction:column;gap:16px}
+.review{background:#F9FAFB;border-radius:10px;padding:24px;border-left:3px solid #0A6640}
+.review-stars{color:#F0B429;font-size:13px;margin-bottom:8px}
+.review-text{font-size:15px;color:#374151;line-height:1.7;margin-bottom:12px}
+.review-author{font-size:13px;font-weight:600;color:#111827}
+.review-loc{font-size:12px;color:#6B7280}
+
+.cta-band{background:#111827;padding:80px 40px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.cta-band h2{font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15}
+.cta-band p{color:rgba(255,255,255,.5);font-size:16px;margin-top:10px;line-height:1.6;max-width:480px}
+.cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.btn-gold{background:#F0B429;color:#111827;padding:16px 32px;border-radius:6px;border:none;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.cta-phone{color:rgba(255,255,255,.6);font-size:14px;text-align:right;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.cta-phone strong{color:#fff}
+
+footer{background:#0a0f1a;padding:56px 40px 28px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:16px}
+.footer-contact a{color:#F0B429;font-size:13px;text-decoration:none;display:block;margin-bottom:5px}
+footer h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px}
+footer ul{list-style:none;padding:0}
+footer li{margin-bottom:9px}
+footer li a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.25)}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:slideUp .5s ease both}
+.hero-left .eyebrow{animation-delay:.05s}
+.hero-left h1{animation-delay:.12s}
+.hero-left .hero-sub{animation-delay:.2s}
+.hero-left .hero-actions{animation-delay:.27s}
+.hero-left .hero-trust{animation-delay:.34s}
+.hero-right{animation:slideUp .6s .15s ease both}
+
+@media(max-width:700px){
+  nav{padding:14px 20px}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:48px 20px 40px;min-height:auto;gap:32px}
+  .hero-right{display:none}
+  .problems{padding:56px 20px}.prob-grid{grid-template-columns:1fr}
+  .hiw{padding:56px 20px}.steps{grid-template-columns:1fr;gap:24px}.steps::before{display:none}
+  .services{padding:56px 20px}.svc-grid{grid-template-columns:1fr 1fr}
+  .seniors{padding:56px 20px}.seniors-layout{grid-template-columns:1fr}
+  .areas{padding:56px 20px}.areas-layout{grid-template-columns:1fr}.areas-grid{grid-template-columns:1fr 1fr}
+  .trust{padding:56px 20px}.trust-layout{grid-template-columns:1fr}
+  .cta-band{padding:56px 20px;grid-template-columns:1fr}.cta-actions{align-items:flex-start}
+  footer{padding:40px 20px 20px}.footer-top{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<div class="w">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Local Geeks — Melbourne computer repair homepage</h2>
+
+<nav>
+  <div class="logo"><span class="logo-dot"></span>Local Geeks</div>
+  <div class="nav-links">
+    <a href="#">Services</a><a href="#">Areas</a><a href="#">For Seniors</a><a href="#">Reviews</a>
+  </div>
+  <button class="nav-cta"><i class="ti ti-calendar" aria-hidden="true"></i>Book today</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><i class="ti ti-map-pin" aria-hidden="true"></i>Melbourne-wide · Same day</div>
+    <h1>Computer fixed<br>at your door,<br><span class="hl">today.</span></h1>
+    <p class="hero-sub">Our local Melbourne technicians come to you — at home or at work — and fix most issues on the first visit. Plain English, no surprises.</p>
+    <div class="hero-actions">
+      <button class="btn-primary"><i class="ti ti-calendar-plus" aria-hidden="true"></i>Book a technician</button>
+      <button class="btn-secondary"><i class="ti ti-phone" aria-hidden="true"></i>03 XXXX XXXX</button>
+    </div>
+    <div class="hero-trust">
+      <div class="stars-row">★★★★★</div>
+      <div class="trust-text"><strong>Google rated</strong> · No fix, no fee</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-num">Same<span>-day</span></div>
+      <div class="stat-label">Most bookings served today</div>
+      <div class="stat-badge"><i class="ti ti-bolt" aria-hidden="true"></i>Available now</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">No fix, no fee guarantee</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">All<span> Melb.</span></div>
+      <div class="stat-label">Metro coverage, north to south</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">1<span>st</span> visit</div>
+      <div class="stat-label">Most issues resolved first time</div>
+    </div>
+  </div>
+</section>
+
+<section class="hiw">
+  <div class="section-head">
+    <div class="section-eyebrow">How it works</div>
+    <h2>Fixed in three steps.</h2>
+    <p>No tech jargon, no phone queues — just a local expert at your door.</p>
+  </div>
+  <div class="steps">
+    <div class="step active">
+      <div class="step-num">1</div>
+      <h3>Book online or call</h3>
+      <p>Choose a time that suits you — same-day slots often available across Melbourne.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Technician comes to you</h3>
+      <p>A vetted, friendly local tech arrives at your home or office on time.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Problem solved</h3>
+      <p>We fix the issue, explain what happened in plain English, and you only pay if it's fixed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="problems">
+  <div class="section-head">
+    <div class="section-eyebrow">Common problems</div>
+    <h2>We've fixed it hundreds of times.</h2>
+    <p>Whatever's frustrating you — chances are it's a quick fix with the right person.</p>
+  </div>
+  <div class="prob-grid">
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-wifi-off" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Slow WiFi or internet</h3><p>Buffering, dropouts, poor coverage. We optimise NBN performance and eliminate dead zones.</p><a href="#" class="prob-link">Improve my WiFi <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-device-laptop" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Slow or crashing computer</h3><p>Long startups, freezing, error messages. We diagnose the cause and get you running like new.</p><a href="#" class="prob-link">Speed up my computer <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-mail-off" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Email not working</h3><p>Outlook crashing, Microsoft 365 not syncing. We configure email properly across all devices.</p><a href="#" class="prob-link">Fix my email <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-printer" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Printer offline or not scanning</h3><p>HP, Canon, Brother, Epson — we connect and configure all major printer brands.</p><a href="#" class="prob-link">Fix my printer <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-bug" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Virus or malware</h3><p>Suspicious pop-ups, slow performance, ransomware. We remove threats and lock things down properly.</p><a href="#" class="prob-link">Remove virus <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="prob">
+      <div class="prob-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+      <div class="prob-body"><h3>Lost files or data</h3><p>Accidentally deleted, failed hard drive, corrupted USB. We recover files others can't.</p><a href="#" class="prob-link">Recover my data <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-head">
+    <div class="section-eyebrow">All services</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15">One team for everything.</h2>
+    <p>From a single laptop to a whole office network — we handle it.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc"><i class="ti ti-device-desktop" aria-hidden="true"></i><h3>Computer repairs</h3><p>Windows PCs, desktops, hardware upgrades and troubleshooting.</p></div>
+    <div class="svc"><i class="ti ti-device-laptop" aria-hidden="true"></i><h3>Laptop repairs</h3><p>Batteries, keyboards, screens and performance upgrades.</p></div>
+    <div class="svc"><i class="ti ti-brand-apple" aria-hidden="true"></i><h3>Apple & Mac</h3><p>MacBook, iMac and macOS from experienced hands.</p></div>
+    <div class="svc"><i class="ti ti-shield-check" aria-hidden="true"></i><h3>Virus removal</h3><p>Ransomware, malware, and full security hardening.</p></div>
+    <div class="svc"><i class="ti ti-database" aria-hidden="true"></i><h3>Data recovery</h3><p>Hard drives, SSDs, USBs and memory cards.</p></div>
+    <div class="svc"><i class="ti ti-wifi" aria-hidden="true"></i><h3>Internet & WiFi</h3><p>NBN setup, mesh systems and router configuration.</p></div>
+    <div class="svc"><i class="ti ti-mail" aria-hidden="true"></i><h3>Email & Microsoft 365</h3><p>Outlook, 365 and Gmail across all your devices.</p></div>
+    <div class="svc"><i class="ti ti-building" aria-hidden="true"></i><h3>Business IT</h3><p>Backups, networking and cybersecurity for small businesses.</p></div>
+  </div>
+</section>
+
+<section class="seniors">
+  <div class="seniors-layout">
+    <div>
+      <div class="section-eyebrow">For seniors</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,40px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15;margin-bottom:12px">Patient help,<br>no rush, no jargon.</h2>
+      <p style="color:rgba(255,255,255,.7);font-size:16px;line-height:1.75;max-width:420px">Technology shouldn't be stressful. Our technicians take the time to explain everything clearly, answer every question, and never make you feel rushed.</p>
+      <div class="seniors-pills">
+        <div class="pill"><i class="ti ti-device-laptop" aria-hidden="true"></i>Computer basics</div>
+        <div class="pill"><i class="ti ti-device-mobile" aria-hidden="true"></i>Smartphones</div>
+        <div class="pill"><i class="ti ti-video" aria-hidden="true"></i>Zoom & FaceTime</div>
+        <div class="pill"><i class="ti ti-building-bank" aria-hidden="true"></i>Online banking</div>
+        <div class="pill"><i class="ti ti-file-text" aria-hidden="true"></i>MyGov</div>
+        <div class="pill"><i class="ti ti-shield-lock" aria-hidden="true"></i>Scam awareness</div>
+        <div class="pill"><i class="ti ti-key" aria-hidden="true"></i>Passwords</div>
+        <div class="pill"><i class="ti ti-printer" aria-hidden="true"></i>Printing</div>
+      </div>
+    </div>
+    <div class="seniors-right">
+      <h3>We'll come to your home and take as long as you need.</h3>
+      <p>Many of our technicians specifically love working with seniors. We'll sit with you, show you how things work, and make sure you feel confident — not just fixed.</p>
+      <button class="btn-white"><i class="ti ti-calendar" aria-hidden="true"></i>Book senior support</button>
+    </div>
+  </div>
+</section>
+
+<section class="areas">
+  <div class="areas-layout">
+    <div>
+      <div class="section-eyebrow">Service areas</div>
+      <h2>We come to you — all across Melbourne.</h2>
+      <p>Our technicians cover all metropolitan Melbourne, from the CBD to the outer suburbs.</p>
+      <button class="btn-primary" style="margin-top:8px"><i class="ti ti-map-2" aria-hidden="true"></i>View all areas</button>
+    </div>
+    <div class="areas-grid">
+      <div class="area-col"><h4>CBD & Inner</h4><ul><li><span class="area-dot"></span>Melbourne CBD</li><li><span class="area-dot"></span>Docklands</li><li><span class="area-dot"></span>Southbank</li><li><span class="area-dot"></span>Carlton</li><li><span class="area-dot"></span>Fitzroy</li></ul></div>
+      <div class="area-col"><h4>Northern</h4><ul><li><span class="area-dot"></span>Epping</li><li><span class="area-dot"></span>Craigieburn</li><li><span class="area-dot"></span>Mernda</li><li><span class="area-dot"></span>Reservoir</li><li><span class="area-dot"></span>Bundoora</li></ul></div>
+      <div class="area-col"><h4>Eastern</h4><ul><li><span class="area-dot"></span>Doncaster</li><li><span class="area-dot"></span>Box Hill</li><li><span class="area-dot"></span>Ringwood</li><li><span class="area-dot"></span>Camberwell</li><li><span class="area-dot"></span>Glen Waverley</li></ul></div>
+      <div class="area-col"><h4>Western</h4><ul><li><span class="area-dot"></span>Footscray</li><li><span class="area-dot"></span>Point Cook</li><li><span class="area-dot"></span>Werribee</li><li><span class="area-dot"></span>Melton</li><li><span class="area-dot"></span>Williamstown</li></ul></div>
+      <div class="area-col"><h4>South East</h4><ul><li><span class="area-dot"></span>Clayton</li><li><span class="area-dot"></span>Dandenong</li><li><span class="area-dot"></span>Berwick</li><li><span class="area-dot"></span>Narre Warren</li><li><span class="area-dot"></span>Pakenham</li></ul></div>
+      <div class="area-col"><h4>Bayside</h4><ul><li><span class="area-dot"></span>Brighton</li><li><span class="area-dot"></span>Cheltenham</li><li><span class="area-dot"></span>Moorabbin</li><li><span class="area-dot"></span>Frankston</li><li><span class="area-dot"></span>Mornington</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-layout">
+    <div>
+      <div class="trust section-eyebrow" style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0A6640;margin-bottom:10px">Why choose us</div>
+      <h2>Honest advice.<br>Local people.<br>Guaranteed.</h2>
+      <p class="trust-body">Proudly Melbourne owned. No overseas call centres, no confusing jargon — just experienced local technicians who genuinely care about solving your problem.</p>
+      <div class="check-list">
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>Same-day appointments</div>
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>No hidden fees</div>
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>Local Melbourne team</div>
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>Satisfaction guaranteed</div>
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>Business & home support</div>
+        <div class="chk"><div class="chk-dot"><i class="ti ti-check" aria-hidden="true"></i></div>Transparent pricing</div>
+      </div>
+    </div>
+    <div class="review-stack">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The technician was here within hours and sorted everything quickly. He explained what was wrong without making me feel stupid — and didn't try to upsell me on anything I didn't need."</p>
+        <div class="review-author">Sandra T.</div>
+        <div class="review-loc">Doncaster</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I'm not great with computers and they were so patient. Set up my new laptop, showed me how to use it and fixed my printer. Honestly couldn't recommend more."</p>
+        <div class="review-author">Robert M.</div>
+        <div class="review-loc">Frankston</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Stop struggling with it.<br>Book a tech today.</h2>
+    <p>Same-day appointments available across Melbourne. No fix, no fee — so there's nothing to lose.</p>
+  </div>
+  <div class="cta-actions">
+    <button class="btn-gold">Book online now</button>
+    <div class="cta-phone"><i class="ti ti-phone" aria-hidden="true"></i>Or call <strong>03 XXXX XXXX</strong></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Local Geeks</div>
+      <p class="footer-desc">Melbourne's trusted computer repair specialists. Onsite and remote IT support for homes and businesses.</p>
+      <div class="footer-contact">
+        <a href="#">03 XXXX XXXX</a>
+        <a href="#">info@localgeeks.com.au</a>
+        <a href="#">www.localgeeks.com.au</a>
+      </div>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="#">Computer repairs</a></li><li><a href="#">Laptop repairs</a></li><li><a href="#">Mac repairs</a></li><li><a href="#">Virus removal</a></li><li><a href="#">Data recovery</a></li><li><a href="#">Business IT</a></li></ul></div>
+    <div><h4>Areas</h4><ul><li><a href="#">Northern suburbs</a></li><li><a href="#">Eastern suburbs</a></li><li><a href="#">Western suburbs</a></li><li><a href="#">South east</a></li><li><a href="#">CBD & inner</a></li><li><a href="#">Bayside</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About us</a></li><li><a href="#">Reviews</a></li><li><a href="#">For seniors</a></li><li><a href="#">Book online</a></li><li><a href="#">FAQs</a></li><li><a href="#">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Local Geeks. All Rights Reserved.</span>
+    <span>Melbourne owned & operated</span>
+  </div>
+</footer>
+</div>
+</html>
